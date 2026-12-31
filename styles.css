@@ -1,0 +1,86 @@
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/bricolage-grotesque-latin.woff2) format('woff2')}
+@font-face{font-family:'Public Sans';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/public-sans-latin.woff2) format('woff2')}
+
+:root {
+  --green-500:#1d8f52;
+  --green-600:#17773f;
+  --green-700:#0f5c31;
+  --sand-100:#f9f5ec;
+  --sand-200:#e5ddcd;
+  --ink-700:#4a463c;
+  --ink-900:#211f1a;
+  --font-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-body:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: min(720px, 100% - 48px);
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 56px) 0 32px;
+  background: var(--sand-100);
+  color: var(--ink-900);
+  font: 400 1rem/1.55 var(--font-body);
+}
+
+.wordmark, h1 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.wordmark {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--green-500);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  align-items: center;
+  gap: 32px;
+  margin: 32px 0 48px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.875rem;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--green-600);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.14em;
+}
+
+a:hover { color: var(--green-700); }
+:focus-visible { outline: 2px solid var(--green-600); outline-offset: 4px; }
+
+p {
+  color: var(--ink-700);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.intro p { font-size: 1.0625rem; }
+p + p { margin-top: 12px; }
+img { display: block; width: 100%; height: auto; }
+
+footer {
+  border-top: 1px solid var(--sand-200);
+  padding-top: 20px;
+  font-size: 0.8125rem;
+  color: var(--ink-700);
+}
+
+@media (max-width: 680px) {
+  .wordmark { font-size: 2.5rem; }
+  .intro { grid-template-columns: 1fr; gap: 16px; margin: 36px 0 24px; }
+  h1 { font-size: clamp(1.5rem, 6.8vw, 1.875rem); }
+  .intro p { font-size: 1rem; }
+  img { width: min(65%, 220px); justify-self: center; }
+}
